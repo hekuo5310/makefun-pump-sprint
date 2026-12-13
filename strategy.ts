@@ -14,6 +14,10 @@
 //  - Probes: 0.01 SOL round trips on liquid curves, paced across the window,
 //    so the run clears the guardrail of round trips on 20+ distinct coins
 //    even when momentum finds nothing worth buying.
+//
+// Revision after local grading: the dev window still bled slowly with a
+// +22% take-profit, so gains are locked earlier (+18%) and the trailing
+// stop arms sooner (+12%); exits stay mechanical.
 
 import type { Batch, BotState, OrderInput } from './vendor/makefun-bot.ts';
 
@@ -23,9 +27,9 @@ const PROBE = 0.01 * SOL; // guardrail probe, lamports
 const MAX_MOMENTUM = 3;
 const PROBE_TARGET = 30;
 const PROBE_EVERY_SLOTS = 280; // ~6h window is roughly 54k slots
-const TAKE_PROFIT = 1.22;
+const TAKE_PROFIT = 1.18;
 const STOP_LOSS = 0.92;
-const TRAIL_ARM = 1.15;
+const TRAIL_ARM = 1.12;
 const TRAIL_DROP = 0.9;
 const MAX_HOLD_SLOTS = 120;
 
